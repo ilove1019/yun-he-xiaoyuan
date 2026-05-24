@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运河小院露营垂钓庄园 - 北京通州 · 露营 · 垂钓 · 团建好去处</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* 导航栏 - 固定顶部 */
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: #2ecc71;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2ecc71;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* 主横幅 */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=1920');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            text-align: center;
+            padding: 200px 20px 100px;
+            margin-top: 60px;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 50px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+        }
+        
+        /* 内容区块 */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        /* 评分展示 */
+        .rating-banner {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .rating-number {
+            font-size: 5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .rating-stars {
+            font-size: 2.5rem;
+            margin: 1rem 0;
+        }
+        
+        .rating-info {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+        }
+        
+        /* 关于我们 */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 2;
+        }
+        
+        .about-text h3 {
+            color: #27ae60;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.5rem;
+        }
+        
+        .about-text ul {
+            margin-left: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .about-text li {
+            margin: 0.8rem 0;
+            font-size: 1.05rem;
+        }
+        
+        .about-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+        
+        .about-image:hover {
+            transform: scale(1.05);
+        }
+        
+        /* 套餐推荐 */
+        .package-category {
+            margin-bottom: 4rem;
+        }
+        
+        .category-title {
+            color: #e74c3c;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .package-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .package-price {
+            margin: 1.5rem 0;
+        }
+        
+        .price-current {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #95a5a6;
+            font-size: 1.2rem;
+            margin-left: 1rem;
+        }
+        
+        .package-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        /* 游客评价 */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .review-stars {
+            color: #f39c12;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .review-card p {
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .review-author {
+            color: #95a5a6;
+            margin-top: 1rem;
+            text-align: right;
+            font-style: italic;
+        }
+        
+        /* 联系我们 */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .contact-card h3 {
+            color: #3498db;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .contact-card p {
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .contact-card a {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-card a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .notice-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-radius: 10px;
+        }
+        
+        .notice-box h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+        
+        .notice-box ul {
+            margin-left: 2rem;
+            line-height: 2;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 20px;
+            margin-top: 5rem;
+        }
+        
+        footer p {
+            margin: 0.5rem 0;
+        }
+        
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        /* 动画 */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .rating-number {
+                font-size: 3.5rem;
+            }
+        }
+        
+        /* 滚动显示动画 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">🏕️ 运河小院</div>
+            <ul class="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#packages">套餐推荐</a></li>
+                <li><a href="#reviews">游客评价</a></li>
+                <li><a href="#contact">联系我们</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主横幅 -->
+    <section class="hero" id="home">
+        <h1>运河小院露营垂钓庄园</h1>
+        <p>🌲 在运河边露营 · 在星空下垂钓 · 享受自然慢生活 🎣</p>
+        <a href="#packages" class="cta-button">🎯 立即预订</a>
+    </section>
+
+    <!-- 评分展示 -->
+    <div class="rating-banner">
+        <div class="rating-number">4.9</div>
+        <div class="rating-stars">⭐⭐⭐⭐⭐</div>
+        <div class="rating-info">
+            <p>📊 132条真实评价 | 环境4.8分 | 划算4.9分 | 服务4.9分</p>
+            <p>🏆 通州区休闲园区好评榜第2名</p>
+        </div>
+    </div>
+
+    <!-- 关于我们 -->
+    <section id="about" class="fade-in">
+        <h2 class="section-title">关于我们</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>🌟 <strong>欢迎来到运河小院露营垂钓庄园！</strong></p>
+                <p>我们位于北京通州区，紧邻运河大堤，是一个集<strong>露营、垂钓、烧烤、团建</strong>于一体的综合性休闲园区。</p>
+                
+                <h3>⭐ 我们的优势</h3>
+                <ul>
+                    <li>✅ <strong>环境优美</strong>：环境评分 4.8 分，运河景观，空气清新</li>
+                    <li>✅ <strong>性价比高</strong>：划算评分 4.9 分，套餐优惠力度大</li>
+                    <li>✅ <strong>服务优质</strong>：服务评分 4.9 分，贴心服务让你宾至如归</li>
+                </ul>
+                
+                <h3>🎯 在这里，你可以</h3>
+                <ul>
+                    <li>🎣 在运河边尽情垂钓，体验渔乐无限</li>
+                    <li>⛺ 在星空下露营，感受自然之美</li>
+                    <li>🍖 品尝美味烧烤，享受欢聚时光</li>
+                    <li>👨‍👩‍👧‍👦 组织团建活动，增进团队感情</li>
+                </ul>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1504851149312-7a075b496cc7?w=600" alt="运河小院环境" class="about-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- 套餐推荐 -->
+    <section id="packages" class="fade-in">
+        <h2 class="section-title">套餐推荐</h2>
+        
+        <div class="package-category">
+            <h3 class="category-title">🎣 垂钓套餐</h3>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>小院来练杆～100条标鱼</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥68</span>
+                        <span class="price-original">¥250</span>
+                    </div>
+                    <p><strong>适合：</strong>钓鱼爱好者，新手友好</p>
+                    <p><strong>包含：</strong>100条标鱼，免费提供钓具</p>
+                </div>
+                
+                <div class="package-card">
+                    <h3>小宠物畅杆3小时</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥97</span>
+                        <span class="price-original">¥199</span>
+                    </div>
+                    <p><strong>适合：</strong>亲子活动，初学者</p>
+                    <p><strong>包含：</strong>3小时垂钓时间，免费提供全套钓具</p>
+                </div>
+                
+                <div class="package-card">
+                    <h3>新店特惠·运河渔趣7选1</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥199</span>
+                        <span class="price-original">超值优惠</span>
+                    </div>
+                    <p><strong>适合：</strong>想要多样体验的游客</p>
+                    <p><strong>包含：</strong>7种垂钓体验任选1种</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="package-category">
+            <h3 class="category-title">⛺ 露营套餐</h3>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>运河小木屋营位（6-10人）</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥466</span>
+                        <span class="price-original">¥698</span>
+                    </div>
+                    <p><strong>适合：</strong>家庭出游，小型聚会</p>
+                    <p><strong>包含：</strong>小木屋营位，可自带食材</p>
+                </div>
+                
+                <div class="package-card">
+                    <h3>运河木屋大营位（10-15人）</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥596</span>
+                        <span class="price-original">¥899</span>
+                    </div>
+                    <p><strong>适合：</strong>大型聚会，团建活动</p>
+                    <p><strong>包含：</strong>大木屋营位，可自带食材</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="package-category">
+            <h3 class="category-title">🍖 美食套餐</h3>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3>欢聚烧烤 2-3人餐</h3>
+                    <div class="package-price">
+                        <span class="price-current">¥183</span>
+                        <span class="price-original">¥515</span>
+                    </div>
+                    <p><strong>适合：</strong>情侣，小家庭</p>
+                    <p><strong>包含：</strong>烤好的美食，到店即享</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游客评价 -->
+    <section id="reviews" class="fade-in">
+        <h2 class="section-title">游客评价</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"环境特别好，运河边的景色很美，适合周末带孩子来玩！"</p>
+                <p class="review-author">—— 游客 ***妮</p>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"垂钓体验很棒，标鱼很多，老板服务也很热情！"</p>
+                <p class="review-author">—— 游客 ***强</p>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"木屋很温馨，晚上看星星超级棒，还会再来！"</p>
+                <p class="review-author">—— 游客 ***静</p>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-stars">⭐⭐⭐⭐⭐</div>
+                <p>"团购套餐很划算，烧烤味道也不错，推荐推荐！"</p>
+                <p class="review-author">—— 游客 ***明</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="fade-in">
+        <h2 class="section-title">联系我们</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>📍 地址</h3>
+                <p>北京市通州区</p>
+                <p>唐通线与运河大堤路交叉口西320米</p>
+                <p style="color: #95a5a6; margin-top: 0.5rem;">🚗 距您约18.5km，车程约33分钟</p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>📞 电话</h3>
+                <p>请在大众点评查看或致电咨询</p>
+                <p style="margin-top: 1rem;">
+                    <a href="https://www.dianping.com/shop/G26TmEk5LpWRvbJA" target="_blank">🔗 查看大众点评</a>
+                </p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>⏰ 营业时间</h3>
+                <p>请咨询店铺</p>
+                <p style="color: #e74c3c; margin-top: 0.5rem;">⚠️ 建议提前预约</p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>🚗 交通指南</h3>
+                <p>自驾：距您约18.5km</p>
+                <p>车程约33分钟</p>
+                <p style="margin-top: 0.5rem;">📍 导航搜索"运河小院露营垂钓庄园"</p>
+            </div>
+        </div>
+        
+        <div class="notice-box">
+            <h3>📋 预订须知</h3>
+            <ul>
+                <li>📅 提前预约：建议提前1-2天预约，确保有位</li>
+                <li>🍱 自带食材：露营套餐可自带食材，也可现场购买</li>
+                <li>🎣 钓具提供：垂钓套餐免费提供全套钓具，无需自带</li>
+                <li>🌧️ 天气影响：如遇恶劣天气，请提前电话确认是否营业</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 运河小院露营垂钓庄园</p>
+        <p>制作支持：上线了 sxl.cn 免费建站</p>
+        <p>大众点评：<a href="https://www.dianping.com/shop/G26TmEk5LpWRvbJA" target="_blank">点击查看我们的店铺</a></p>
+    </footer>
+
+    <script>
+        // 滚动显示动画
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); // 初始检查
+        
+        // 平滑滚动（兼容所有浏览器）
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
